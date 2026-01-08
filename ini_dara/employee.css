@@ -1,0 +1,256 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f0f2f5;
+  color: #3A1E63;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 250px;
+  background-color: #3A1E63;  /* warna utama */
+  color: #E6E0F3;  /* teks utama */
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* penting agar fleksibel */
+  transition: width 0.3s;
+}
+
+.sidebar.collapsed {
+  width: 70px;
+}
+
+.top-section {
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid #4F2A82;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* MENU */
+.menu {
+  flex: 1; /* >>> INI YANG MEMAKSA LOGOUT TURUN KE BAWAH <<< */
+  margin-top: 20px;
+}
+
+.menu-item {
+  padding: 15px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: 0.3s;
+  border-radius: 8px;
+  margin: 5px 10px;
+  color: #E6E0F3;
+}
+
+.menu-item i {
+  min-width: 20px;
+  text-align: center;
+  color: #C9C8D4;
+}
+
+.menu-item:hover,
+.menu-item.active {
+  background-color: #5A2E91;
+  color: #FFFFFF;
+}
+
+/* LOGOUT SECTION */
+.logout-section {
+  padding: 20px;
+  border-top: 1px solid #4F2A82;
+  margin-top: auto; /* >>> SAFETY DOUBLE, AGAR TETAP DI BAWAH <<< */
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background-color: #C0393A;
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logout-btn:hover {
+  background-color: #A83233;
+}
+
+.sidebar.collapsed .logout-btn span {
+  display: none;
+}
+
+
+/* LOGOUT */
+.logout-section {
+  padding: 20px;
+  border-top: 1px solid #343451;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background-color: #f44a4d;
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logout-btn:hover {
+  background-color: #e04344;
+}
+
+.sidebar.collapsed .logout-btn span {
+  display: none;
+}
+
+/* MAIN CONTENT */
+.main-content {
+  flex: 1;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.header-left h1 {
+  font-size: 26px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+
+
+/* TASK LIST */
+.task-filters {
+  margin-bottom: 20px;
+}
+
+.task-filters button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 20px;
+  margin-right: 10px;
+  cursor: pointer;
+  background-color: #d6d1d8;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+.task-filters button.active, .task-filters button:hover {
+  background-color: #1890ff;
+  color: white;
+}
+
+/* TASK CARD */
+.task-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.task-card {
+  background-color: #decde6;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.task-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.task-card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.task-card p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.status {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 25px;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  text-transform: uppercase;
+  transition: 0.3s;
+}
+
+.status.pending { background-color: #faad14; }
+.status.progress { background-color: #1890ff; }
+.status.done { background-color: #52c41a; }
+
+.task-card .actions {
+  display: flex;
+  gap: 10px;
+}
+
+.task-card .actions button {
+  flex: 1;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.task-card .actions button:hover {
+  opacity: 0.8;
+}
+
+button.complete { background-color: #52c41a; color: #fff; }
+button.progress { background-color: #1890ff; color: #fff; }
+button.pending { background-color: #faad14; color: #fff; }
